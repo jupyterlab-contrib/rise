@@ -28,6 +28,16 @@ if (Promise.allSettled === undefined) {
 require('./style.js');
 require('./extraStyle.js');
 
+/**
+ * Never called; only makes webpack provide these packages in the shared scope,
+ * as federated extensions expect them from the host application
+ * (e.g. @jupyter-widgets/jupyterlab-manager needs @jupyterlab/console).
+ */
+// eslint-disable-next-line no-unused-vars
+function provideSharedPackages() {
+  return [import('@jupyterlab/console')];
+}
+
 function loadScript(url) {
   return new Promise((resolve, reject) => {
     const newScript = document.createElement('script');
